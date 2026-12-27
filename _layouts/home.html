@@ -1,0 +1,117 @@
+---
+layout: default
+---
+{% assign all_items = site.projects | concat: site.activities | concat: site.studies | sort: 'date' | reverse %}
+
+<div class="container">
+  <!-- Clean Home Welcome Header (No redundant CTA buttons) -->
+  <section class="home-banner">
+    <span class="hero-badge">{{ site.author.major }} &middot; {{ site.author.affiliation }}</span>
+    <h1 class="home-banner-title">{{ site.title }} <span class="title-accent">{{ site.subtitle }}</span></h1>
+    <p class="home-banner-desc">{{ site.description }}</p>
+  </section>
+
+  <!-- 2-Column Home Body: Recent Feed + Compact Sidebar -->
+  <div class="home-shell">
+    <section class="home-feed" aria-label="Recent Posts">
+      <div class="home-feed-head">
+        <h2 class="section-title">Latest Updates</h2>
+      </div>
+
+      <div class="filter-tabs" role="tablist" aria-label="Filter updates" data-home-filters>
+        <button type="button" class="filter-tab is-active" role="tab" aria-selected="true" data-filter="all">All</button>
+        <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="projects">Projects</button>
+        <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="activities">Activities</button>
+        <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="studies">Study</button>
+      </div>
+
+      {% if all_items.size > 0 %}
+      <div class="feed-list" data-home-list>
+        {% for item in all_items %}
+        <article class="study-card" data-kind="{{ item.collection }}">
+          <a class="study-card-link" href="{{ item.url | relative_url }}">
+            <div class="study-card-top">
+              <div class="badge-group">
+                {% if item.collection == 'projects' %}
+                <span class="pill">Project</span>
+                {% if item.status %}<span class="pill pill-outline">{{ item.status | escape }}</span>{% endif %}
+                {% elsif item.collection == 'activities' %}
+                <span class="pill">Activity</span>
+                {% if item.category %}<span class="pill pill-outline">{{ item.category | escape }}</span>{% endif %}
+                {% else %}
+                <span class="pill">Study</span>
+                {% if item.subject %}<span class="pill pill-outline">{{ item.subject | escape }}</span>{% endif %}
+                {% endif %}
+              </div>
+              <span class="study-date">{% if item.period %}{{ item.period | escape }}{% else %}{{ item.date | date: "%Y.%m.%d" }}{% endif %}</span>
+            </div>
+            <h3 class="study-card-title">{{ item.title | escape }}</h3>
+            {% if item.summary %}
+            <p class="study-card-summary">{{ item.summary | escape }}</p>
+            {% endif %}
+          </a>
+        </article>
+        {% endfor %}
+      </div>
+      <div class="empty-state" data-home-empty hidden>
+        <p class="empty-state-title">No updates in this category yet.</p>
+        <p class="empty-state-sub">Coming soon.</p>
+      </div>
+      {% else %}
+      <div class="empty-state" data-home-empty>
+        <p class="empty-state-title">No updates yet.</p>
+        <p class="empty-state-sub">Coming soon.</p>
+      </div>
+      {% endif %}
+    </section>
+
+    <aside class="home-sidebar" aria-label="Quick Info">
+      <section class="sidebar-card">
+        <h2 class="sidebar-title">Quick Profile</h2>
+        <p class="sidebar-bio">
+          <strong>{{ site.author.name }}</strong><br>
+          {{ site.author.major }}<br>
+          {{ site.author.affiliation }}
+        </p>
+        <dl class="sidebar-meta">
+          {% if site.author.email %}
+          <div>
+            <dt>Email</dt>
+            <dd><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></dd>
+          </div>
+          {% endif %}
+          {% if site.author.github %}
+          <div>
+            <dt>GitHub</dt>
+            <dd><a href="https://github.com/{{ site.author.github }}" target="_blank" rel="noopener noreferrer">@{{ site.author.github }}</a></dd>
+          </div>
+          {% endif %}
+        </dl>
+        <a class="sidebar-profile-link" href="{{ '/profile/' | relative_url }}">View Full Profile &rarr;</a>
+      </section>
+
+      {% if site.interests and site.interests.size > 0 %}
+      <section class="sidebar-card">
+        <h2 class="sidebar-title">Interests</h2>
+        <ul class="chip-list">
+          {% for topic in site.interests %}
+          <li class="chip chip-sm">{{ topic | escape }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+    </aside>
+  </div>
+
+  {% if site.author.contact_note %}
+  <section class="contact-cta-card" aria-label="Contact">
+    <div class="contact-cta-text">
+      <h2>Get in Touch</h2>
+      <p>{{ site.author.contact_note }}</p>
+    </div>
+    {% if site.author.email %}
+    <a class="contact-cta-btn" href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
+    {% endif %}
+  </section>
+  {% endif %}
+</div>

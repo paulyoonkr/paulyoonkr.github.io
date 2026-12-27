@@ -1,0 +1,40 @@
+---
+layout: default
+---
+{% assign sorted_activities = site.activities | sort: 'date' | reverse %}
+
+<div class="container">
+  <header class="page-banner">
+    <h1 class="page-banner-title">{{ page.title | default: "Activities" }}</h1>
+    {% if page.description %}
+    <p class="page-banner-desc">{{ page.description }}</p>
+    {% endif %}
+  </header>
+
+  {% if sorted_activities.size > 0 %}
+  <div class="study-list">
+    {% for item in sorted_activities %}
+    <article class="study-card">
+      <a class="study-card-link" href="{{ item.url | relative_url }}">
+        <div class="study-card-top">
+          <div class="badge-group">
+            {% if item.category %}<span class="pill">{{ item.category | escape }}</span>{% endif %}
+            {% if item.organizer %}<span class="pill pill-outline">{{ item.organizer | escape }}</span>{% endif %}
+          </div>
+          <span class="study-date">{% if item.period %}{{ item.period | escape }}{% else %}{{ item.date | date: "%Y.%m.%d" }}{% endif %}</span>
+        </div>
+        <h2 class="study-card-title">{{ item.title | escape }}</h2>
+        {% if item.summary %}
+        <p class="study-card-summary">{{ item.summary | escape }}</p>
+        {% endif %}
+      </a>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <p class="empty-state-title">No activities posted yet.</p>
+    <p class="empty-state-sub">Training logs, academies, and program reviews will be shared here soon.</p>
+  </div>
+  {% endif %}
+</div>

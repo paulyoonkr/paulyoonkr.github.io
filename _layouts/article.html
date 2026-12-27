@@ -1,0 +1,59 @@
+---
+layout: default
+---
+<div class="container article-container">
+  {% if page.collection == 'projects' %}
+  <a class="back-link" href="{{ '/projects/' | relative_url }}">&larr; Back to Projects</a>
+  {% elsif page.collection == 'activities' %}
+  <a class="back-link" href="{{ '/activities/' | relative_url }}">&larr; Back to Activities</a>
+  {% else %}
+  <a class="back-link" href="{{ '/study/' | relative_url }}">&larr; Back to Study</a>
+  {% endif %}
+
+  <article class="article-card">
+    <header class="article-header">
+      <div class="article-badges">
+        {% if page.collection == 'projects' %}
+          {% if page.status %}<span class="pill">{{ page.status | escape }}</span>{% endif %}
+          {% if page.period %}<span class="article-meta-text">{{ page.period | escape }}</span>{% endif %}
+          {% if page.role %}<span class="article-meta-text">&middot; {{ page.role | escape }}</span>{% endif %}
+        {% elsif page.collection == 'activities' %}
+          {% if page.category %}<span class="pill">{{ page.category | escape }}</span>{% endif %}
+          {% if page.organizer %}<span class="pill pill-outline">{{ page.organizer | escape }}</span>{% endif %}
+          {% if page.period %}<span class="article-meta-text">{{ page.period | escape }}</span>{% endif %}
+        {% else %}
+          {% if page.subject %}<span class="pill">{{ page.subject | escape }}</span>{% endif %}
+          {% if page.date %}<time class="article-meta-text" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y.%m.%d" }}</time>{% endif %}
+        {% endif %}
+      </div>
+
+      <h1 class="article-title">{{ page.title | escape }}</h1>
+      {% if page.summary %}
+      <p class="article-summary">{{ page.summary | escape }}</p>
+      {% endif %}
+
+      {% if page.tech and page.tech.size > 0 %}
+      <ul class="chip-list chip-list-sm article-tech">
+        {% for item in page.tech %}
+        <li class="chip chip-sm">{{ item | escape }}</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+
+      {% if page.github_url or page.demo_url %}
+      <div class="article-links">
+        {% if page.github_url %}
+        <a class="btn btn-primary btn-sm" href="{{ page.github_url }}" target="_blank" rel="noopener noreferrer">GitHub Repo &nearr;</a>
+        {% endif %}
+        {% if page.demo_url %}
+        <a class="btn btn-secondary btn-sm" href="{{ page.demo_url }}" target="_blank" rel="noopener noreferrer">Live Demo &nearr;</a>
+        {% endif %}
+      </div>
+      {% endif %}
+    </header>
+
+    <div class="article-body">
+      {{ content }}
+    </div>
+  </article>
+</div>

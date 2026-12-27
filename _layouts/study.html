@@ -1,0 +1,46 @@
+---
+layout: default
+---
+{% assign sorted_studies = site.studies | sort: 'date' | reverse %}
+
+<div class="container">
+  <header class="page-banner">
+    <h1 class="page-banner-title">{{ page.title | default: "Major Study" }}</h1>
+    {% if page.description %}
+    <p class="page-banner-desc">{{ page.description }}</p>
+    {% endif %}
+  </header>
+
+  <div class="filter-tabs" role="tablist" aria-label="Study subjects" data-study-filters>
+    <button type="button" class="filter-tab is-active" role="tab" aria-selected="true" data-filter="all">All</button>
+    {% for subject in site.study_subjects %}
+    <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="{{ subject | downcase | strip }}">{{ subject }}</button>
+    {% endfor %}
+  </div>
+
+  {% if sorted_studies.size > 0 %}
+  <div class="study-list" data-study-list>
+    {% for note in sorted_studies %}
+    <article class="study-card" data-subject="{{ note.subject | downcase | strip }}">
+      <a class="study-card-link" href="{{ note.url | relative_url }}">
+        <div class="study-card-top">
+          <span class="pill">{{ note.subject | default: 'Study' | escape }}</span>
+          <time class="study-date" datetime="{{ note.date | date_to_xmlschema }}">{{ note.date | date: "%Y.%m.%d" }}</time>
+        </div>
+        <h2 class="study-card-title">{{ note.title | escape }}</h2>
+        {% if note.summary %}
+        <p class="study-card-summary">{{ note.summary | escape }}</p>
+        {% endif %}
+      </a>
+    </article>
+    {% endfor %}
+  </div>
+
+  <p class="empty-state" data-study-empty hidden>No study notes in this subject yet.</p>
+  {% else %}
+  <div class="empty-state">
+    <p class="empty-state-title">No study notes yet.</p>
+    <p class="empty-state-sub">Coming soon.</p>
+  </div>
+  {% endif %}
+</div>

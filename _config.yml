@@ -1,0 +1,80 @@
+title: "Heejae Yoon"
+subtitle: "SEMI BLOG"
+description: "Notes on Electrical & Computer Engineering, semiconductor back-end processes, equipment engineering, and hands-on projects."
+url: "https://paulyoonkr.github.io"
+baseurl: ""
+lang: "en"
+
+author:
+  name: "Heejae Yoon"
+  email: "paulyoonkr@ajou.ac.kr"
+  github: "paulyoonkr"
+  affiliation: "Ajou University"
+  major: "Electrical and Computer Engineering"
+  location: "109 Yangjae-daero 2-gil, Seocho-gu, Seoul, Republic of Korea"
+  contact_note: "Please feel free to contact me via email. I am open to any opportunities and offers!"
+
+# Major Study subject filter tabs
+study_subjects:
+  - "Semiconductor Process"
+  - "Packaging & Test"
+  - "Equipment"
+  - "Trends"
+
+# Sidebar interests on Home page
+interests:
+  - "Semiconductor Back-End Process"
+  - "Packaging & Test"
+  - "Semiconductor Equipment"
+  - "Process Engineering"
+  - "Electrical & Computer Eng."
+
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+  activities:
+    output: true
+    permalink: /activities/:name/
+  studies:
+    output: true
+    permalink: /study/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: "projects"
+    values:
+      layout: "article"
+  - scope:
+      path: ""
+      type: "activities"
+    values:
+      layout: "article"
+  - scope:
+      path: ""
+      type: "studies"
+    values:
+      layout: "article"
+
+markdown: kramdown
+highlighter: rouge
+timezone: Asia/Seoul
+future: true
+
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  syntax_highlighter_opts:
+    block:
+      line_numbers: false
+
+plugins:
+  - jekyll-seo-tag
+
+exclude:
+  - README.md
+  - _templates/
+  - Gemfile
+  - Gemfile.lock
+  - vendor/

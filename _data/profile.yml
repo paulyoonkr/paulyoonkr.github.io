@@ -1,0 +1,113 @@
+# =====================================================================
+# Profile 설정 파일 (_data/profile.yml)
+# 이 파일의 따옴표(" ") 안 글자만 수정하면 Profile 페이지가 자동 업데이트됩니다.
+# =====================================================================
+
+name: "Heejae Yoon"
+status: "Undergraduate"
+major: "Electrical and Computer Engineering"
+affiliation: "Ajou University"
+
+# 상단 연락처 정보 (공란으로 두면 화면에 표시되지 않습니다)
+address: "109 Yangjae-daero 2-gil, Seocho-gu, Seoul, Republic of Korea"
+email: "paulyoonkr@ajou.ac.kr"
+linkedin: ""
+phone: ""
+github: "paulyoonkr"
+
+summary: >-
+  Undergraduate student in Electrical and Computer Engineering at Ajou University,
+  with a strong interest in semiconductor back-end processes (packaging & test) and
+  semiconductor equipment engineering.
+
+# 1. Education
+education:
+  - period: "2022.03 – Present"
+    title: "Ajou University"
+    subtitle: "B.S. in Electrical and Computer Engineering"
+    details:
+      - "Double Major: Future Semiconductor (Ajou University Semiconductor Project Group Recipient, Spring 2026)"
+
+  - period: "2017.03 – 2020.02"
+    title: "Seocho High School"
+    subtitle: "Seoul, Republic of Korea"
+    details: []
+
+# 2. Semiconductor Training & Programs
+training:
+  - period: "2026.11.16 – 2026.12.01 (10 hrs)"
+    title: "NCS Semiconductor Front-End Process Intensive Course (Letuin)"
+    subtitle: "L-Campus (Letuin) · NCS-based Training"
+    details:
+      - "Studied semiconductor memory device fundamentals and the 8 major Fab front-end processes."
+
+  - period: "2026.10.29 – 2026.10.31 (22 hrs)"
+    title: "Flash Memory Process Training"
+    subtitle: "MEM-OPEN · Gyeonggi Semiconductor Talent Development Project (Ajou Univ. Center)"
+    details:
+      - "Cleanroom hands-on training: Wafer Handling & Cleaning, ALD Deposition, Optical Microscope & Ellipsometer metrology, Photolithography, Metal Evaporation (Lift-off), and device measurement."
+
+  - period: "2026.10.01 (8 hrs)"
+    title: "6th University & Graduate Student Memory Academy (1st Session)"
+    subtitle: "Sponsored by Lam Research"
+    details:
+      - "Technical lectures on memory semiconductor device technology and process equipment."
+
+  - period: "2026.06.22 – 2026.08.25 (350 hrs)"
+    title: "SK Hynix 청년 Hy-Po 9th"
+    subtitle: "SK Hynix Semiconductor Training Program"
+    details:
+      - "Completed 350-hour intensive semiconductor engineering program hosted by SK Hynix."
+
+# 3. Experience & Activities (Military, Work, Clubs)
+experience:
+  - period: "2026.03 – Present"
+    title: "Ajou University Central Basketball Club (ABC)"
+    subtitle: "Club Member"
+    details: []
+
+  - period: "2024.06 – 2024.12"
+    title: "Republic of Korea Army (ROKA) — Military Service"
+    subtitle: "Technical & Administrative Soldier (Surveillance Equipment Operator) · Discharged as Sergeant"
+    details: []
+
+  - period: "2023.05 – 2024.02"
+    title: "Megastudy"
+    subtitle: "Teaching Assistant (10 months)"
+    details: []
+
+  - period: "2022.03 – 2022.06"
+    title: "Ajou University Basketball Club (K-AS)"
+    subtitle: "Club Member"
+    details: []
+
+  - period: "2022.01 – 2022.02"
+    title: "Shared Office Staff"
+    subtitle: "Part-time Staff (2 months)"
+    details: []
+
+# 4. Skills & Qualifications (줄 단위 리스트로 깔끔하게 표시됩니다)
+skills_sections:
+  - category: "Skills"
+    items:
+      - "GPA: 3.72 / 4.5"
+      - "LTspice"
+      - "Basic Semiconductor Process"
+      - "Verilog (HDL)"
+      - "C / Python"
+
+  - category: "Scholarships"
+    items:
+      - "Jongha Scholarship Association (Fall 2026 – Winter 2027)"
+      - "Beomeun Scholarship Foundation (Fall 2026)"
+
+  - category: "Languages"
+    items:
+      - "TOEIC 850 (Expired)"
+      - "OPIc (Planned)"
+      - "TOEIC Speaking (Planned)"
+
+  - category: "Certifications"
+    items:
+      - "ADsP (Planned)"
+      - "Six Sigma (Planned)"
