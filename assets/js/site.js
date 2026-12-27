@@ -133,10 +133,27 @@
     });
   }
 
+  // 5. KaTeX math auto-rendering ($...$, $$...$$, \(...\), \[...\])
+  function initMath() {
+    if (typeof renderMathInElement !== "function") return;
+    var root = document.querySelector(".article-body") || document.querySelector("main.site-main");
+    if (!root) return;
+    renderMathInElement(root, {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "\\[", right: "\\]", display: true },
+        { left: "$", right: "$", display: false },
+        { left: "\\(", right: "\\)", display: false }
+      ],
+      throwOnError: false
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     initHomeFilter();
     initStudyFilter();
     initCollapsibleLists();
     initCodeCopy();
+    initMath();
   });
 })();

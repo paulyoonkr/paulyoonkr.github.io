@@ -1214,6 +1214,33 @@ a:hover {
   font-weight: 700;
 }
 
+.article-body img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.4rem auto;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+}
+
+.article-body figure {
+  margin: 1.6rem auto;
+  text-align: center;
+}
+
+.article-body figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--muted-color);
+}
+
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.35rem 0;
+}
+
 code {
   font-family: var(--font-mono);
   font-size: 0.88em;
