@@ -48,10 +48,10 @@ training:
       - "Training and team competition on deep learning (CNN / OpenCV) vision inspection and defect detection using semiconductor photoresist (PR) pattern images."
 
   - period: "2027.01.03 – 2027.01.15 (Planned)"
-    title: "Semiconductor Packaging Process Lab & Analysis"
+    title: "Semiconductor Packaging Process Practice & Analysis"
     subtitle: "Winter Intensive Packaging Course (Upcoming)"
     details:
-      - "Hands-on back-end packaging lab covering Cu pad preparation, photoresist (PR) & lithography patterning, Cu pillar fabrication, and die attacher processes."
+      - "Hands-on back-end packaging training covering Cu pad preparation, photoresist (PR) & lithography patterning, Cu pillar fabrication, and die attacher processes."
 
   - period: "2026.11.16 – 2026.12.01 (10 hrs)"
     title: "NCS Semiconductor Front-End Process Intensive Course (Letuin)"
