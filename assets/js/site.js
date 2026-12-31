@@ -87,7 +87,9 @@
 
       function update() {
         items.forEach(function (item, idx) {
-          item.hidden = !expanded && idx >= limit;
+          var hide = !expanded && idx >= limit;
+          item.hidden = hide;
+          item.style.display = hide ? "none" : "";
         });
         btn.textContent = expanded ? "Show less" : "Show more (+" + extraCount + ")";
         btn.setAttribute("aria-expanded", expanded ? "true" : "false");
