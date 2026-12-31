@@ -1,12 +1,12 @@
 :root {
   color-scheme: light;
-  /* 부드럽고 산뜻한 파스텔 연두 팔레트 */
-  --bg-color: #f5faf3;
-  --bg-soft: #ecf6e9;
+  /* 거의 흰색에 가까운 은은한 파스텔 배경 + 선명한 카드 경계선 */
+  --bg-color: #fafcfa;
+  --bg-soft: #f2f8f1;
   --surface-color: #ffffff;
-  --surface-tint: #f9fcf8;
-  --border-color: #dfecdc;
-  --border-hover: #c0dab9;
+  --surface-tint: #f8fbf8;
+  --border-color: #c8dcc5;
+  --border-hover: #9dc49a;
   --text-color: #1c2c22;
   --heading-color: #173122;
   --muted-color: #596f62;
@@ -15,12 +15,12 @@
   --accent-tint: #eaf6ec;
   --accent-active-bg: #d9eedd;
   --accent-active-text: #255d3e;
-  --accent-border: #cbe6cf;
+  --accent-border: #b9dbb9;
   --code-bg: #1b2a22;
   --code-inline-bg: #edf6ee;
   --code-inline-color: #2b6344;
-  --shadow-sm: 0 4px 16px rgba(47, 106, 73, 0.04);
-  --shadow-md: 0 10px 26px rgba(47, 106, 73, 0.07);
+  --shadow-sm: 0 2px 10px rgba(38, 92, 62, 0.055);
+  --shadow-md: 0 8px 24px rgba(38, 92, 62, 0.09);
   --font-sans: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", sans-serif;
   --font-display: "Plus Jakarta Sans", "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -49,7 +49,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background: radial-gradient(circle at 85% 0%, #e9f5e6 0%, #f5faf3 44%, #f8fcf6 100%);
+  background: radial-gradient(circle at 85% 0%, #f3f9f2 0%, #fafcfa 38%, #fcfdfc 100%);
   background-attachment: fixed;
   color: var(--text-color);
 }
@@ -87,7 +87,7 @@ a:hover {
   position: sticky;
   top: 0;
   z-index: 20;
-  background-color: rgba(245, 250, 243, 0.89);
+  background-color: rgba(250, 252, 250, 0.92);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border-color);
 }
