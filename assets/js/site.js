@@ -44,7 +44,7 @@
     var list = document.querySelector("[data-study-list]");
     var empty = document.querySelector("[data-study-empty]");
     var tabs = Array.prototype.slice.call(filterBar.querySelectorAll("[data-filter]"));
-    var cards = list ? Array.prototype.slice.call(list.querySelectorAll(".study-card")) : [];
+    var cards = list ? Array.prototype.slice.call(list.querySelectorAll("[data-subject]")) : [];
 
     tabs.forEach(function (tab) {
       tab.addEventListener("click", function () {

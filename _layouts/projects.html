@@ -4,44 +4,44 @@ layout: default
 {% assign sorted_projects = site.projects | sort: 'date' | reverse %}
 
 <div class="container">
-  <header class="page-banner">
-    <h1 class="page-banner-title">{{ page.title | default: "Projects" }}</h1>
+  <header class="page-head">
+    <h1 class="intro-title">{{ page.title | default: "Projects" }}</h1>
     {% if page.description %}
-    <p class="page-banner-desc">{{ page.description }}</p>
+    <p class="intro-affiliation">{{ page.description }}</p>
     {% endif %}
   </header>
 
-  {% if sorted_projects.size > 0 %}
-  <div class="project-grid">
-    {% for project in sorted_projects %}
-    <article class="project-card">
-      <a class="project-card-link" href="{{ project.url | relative_url }}">
-        <div class="project-card-meta">
-          {% if project.status %}
-          <span class="pill">{{ project.status | escape }}</span>
-          {% endif %}
-          {% if project.period %}
-          <span class="project-period">{{ project.period | escape }}</span>
-          {% endif %}
-        </div>
-        <h2 class="project-card-title">{{ project.title | escape }}</h2>
-        <p class="project-card-summary">{{ project.summary | escape }}</p>
-        {% if project.tech and project.tech.size > 0 %}
-        <ul class="chip-list chip-list-sm">
-          {% for item in project.tech %}
-          <li class="chip chip-sm">{{ item | escape }}</li>
-          {% endfor %}
-        </ul>
-        {% endif %}
-        <span class="card-readmore">Read details &rarr;</span>
-      </a>
-    </article>
-    {% endfor %}
-  </div>
-  {% else %}
-  <div class="empty-state">
-    <p class="empty-state-title">No projects yet.</p>
-    <p class="empty-state-sub">Coming soon.</p>
-  </div>
-  {% endif %}
+  <section class="editorial-section">
+    {% if sorted_projects.size > 0 %}
+    <div class="entry-list">
+      {% for project in sorted_projects %}
+      <article class="entry-row">
+        <a class="entry-row-link" href="{{ project.url | relative_url }}">
+          <div class="entry-date">
+            {% if project.period %}{{ project.period | escape }}{% else %}{{ project.date | date: "%Y.%m.%d" }}{% endif %}
+          </div>
+          <div class="entry-main">
+            <div class="entry-title-line">
+              <h2 class="entry-title">{{ project.title | escape }}</h2>
+              {% if project.status %}<span class="entry-tag">{{ project.status | escape }}</span>{% endif %}
+            </div>
+            {% if project.summary %}
+            <p class="entry-summary">{{ project.summary | escape }}</p>
+            {% endif %}
+            {% if project.tech and project.tech.size > 0 %}
+            <ul class="inline-tag-list inline-tag-list-sm">
+              {% for item in project.tech %}
+              <li>{{ item | escape }}</li>
+              {% endfor %}
+            </ul>
+            {% endif %}
+          </div>
+        </a>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="quiet-empty">No projects yet. Coming soon.</p>
+    {% endif %}
+  </section>
 </div>
